@@ -30,7 +30,10 @@ const OPEN_CURLY = 123; // {
 const CLOSE_CURLY = 125; // }
 
 function findInputFile() {
-  const names = fs.readdirSync("/input");
+  // Sorted, so the choice is the same on every run even if the directory
+  // listing order is not: the brief promises exactly one file, but two
+  // runs of the entry must write identical bytes whatever happens.
+  const names = fs.readdirSync("/input").sort();
   for (const name of names) {
     if (name.endsWith(".in")) {
       return name;
